@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auth Control Center</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="ambient ambient-left"></div>
+      <div class="ambient ambient-right"></div>
+
+      <main class="layout">
+        <section class="hero-panel">
+          <span class="eyebrow">Professional Auth Starter</span>
+          <h1>Modern authentication flow with a real database behind it.</h1>
+          <p>
+            Register users, sign in securely, inspect your profile, and update
+            account details through a polished interface backed by Express,
+            Prisma, SQLite, hashed passwords, and JWT-based auth.
+          </p>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <h2>Secure by default</h2>
+              <p>
+                Passwords are hashed with bcrypt and protected endpoints require
+                bearer-token authentication.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h2>Persistent storage</h2>
+              <p>
+                User records are saved in SQLite through Prisma instead of
+                disappearing after a restart.
+              </p>
+            </article>
+            <article class="feature-card">
+              <h2>Ready for testing</h2>
+              <p>
+                Postman assets, QA cases, and structured API responses are
+                included for fast verification.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="workspace-card">
+          <div class="workspace-header">
+            <div>
+              <span class="eyebrow">Live Console</span>
+              <h2>User Authentication</h2>
+            </div>
+            <div id="connection-badge" class="status-badge pending">
+              Checking API
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Authentication panels">
+            <button class="tab-button active" data-tab-target="register-panel" type="button">
+              Register
+            </button>
+            <button class="tab-button" data-tab-target="login-panel" type="button">
+              Login
+            </button>
+            <button class="tab-button" data-tab-target="profile-panel" type="button">
+              Profile
+            </button>
+          </div>
+
+          <div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+
+          <section id="register-panel" class="tab-panel active">
+            <form id="register-form" class="form-grid">
+              <label>
+                <span>Full name</span>
+                <input name="name" type="text" placeholder="Avery Carter" maxlength="80" required />
+              </label>
+              <label>
+                <span>Email address</span>
+                <input name="email" type="email" placeholder="avery@example.com" maxlength="120" required />
+              </label>
+              <label>
+                <span>Password</span>
+                <input name="password" type="password" placeholder="Minimum 6 characters" minlength="6" maxlength="128" required />
+              </label>
+              <button class="primary-button" type="submit">Create account</button>
+            </form>
+          </section>
+
+          <section id="login-panel" class="tab-panel">
+            <form id="login-form" class="form-grid">
+              <label>
+                <span>Email address</span>
+                <input name="email" type="email" placeholder="avery@example.com" maxlength="120" required />
+              </label>
+              <label>
+                <span>Password</span>
+                <input name="password" type="password" placeholder="Enter your password" minlength="6" maxlength="128" required />
+              </label>
+              <button class="primary-button" type="submit">Sign in</button>
+            </form>
+          </section>
+
+          <section id="profile-panel" class="tab-panel">
+            <div class="profile-stack">
+              <div class="profile-summary">
+                <div>
+                  <span class="eyebrow">Current Session</span>
+                  <h3 id="profile-name">No active session</h3>
+                  <p id="profile-email">Sign in to load account details.</p>
+                </div>
+                <button id="refresh-profile" class="secondary-button" type="button">
+                  Refresh profile
+                </button>
+              </div>
+
+              <form id="update-form" class="form-grid">
+                <label>
+                  <span>Update name</span>
+                  <input name="name" type="text" placeholder="Avery Carter" maxlength="80" />
+                </label>
+                <label>
+                  <span>Update password</span>
+                  <input name="password" type="password" placeholder="Choose a stronger password" minlength="6" maxlength="128" />
+                </label>
+                <div class="button-row">
+                  <button class="primary-button" type="submit">Save profile</button>
+                  <button id="logout-button" class="secondary-button" type="button">
+                    Clear session
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <div class="api-note">
+            <strong>API Base URL:</strong>
+            <code id="api-base-url"></code>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

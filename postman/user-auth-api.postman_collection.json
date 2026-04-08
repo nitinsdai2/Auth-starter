@@ -1,0 +1,114 @@
+{
+  "info": {
+    "name": "User Authentication API",
+    "_postman_id": "5eb454cf-40cf-4551-8af0-8f0308b25e8b",
+    "description": "Postman collection for the upgraded Express authentication API with Prisma, SQLite, and JWT.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Registration",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Alice Johnson\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"secret1\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "register"
+          ]
+        },
+        "description": "Registers a new user.\n\nExpected success response:\n{\n  \"success\": true,\n  \"message\": \"User registered successfully.\",\n  \"user\": {\n    \"id\": \"<id>\",\n    \"name\": \"Alice Johnson\",\n    \"email\": \"alice@example.com\",\n    \"createdAt\": \"<timestamp>\",\n    \"updatedAt\": \"<timestamp>\"\n  }\n}"
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"secret1\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "Logs in an existing user.\n\nExpected success response:\n{\n  \"success\": true,\n  \"message\": \"Login successful.\",\n  \"token\": \"<jwt>\",\n  \"user\": {\n    \"id\": \"<id>\",\n    \"name\": \"Alice Johnson\",\n    \"email\": \"alice@example.com\",\n    \"createdAt\": \"<timestamp>\",\n    \"updatedAt\": \"<timestamp>\"\n  }\n}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.token) {",
+              "  pm.collectionVariables.set('authToken', response.token);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Get Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{authToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/profile",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "profile"
+          ]
+        },
+        "description": "Fetches the authenticated user's profile.\n\nExpected success response:\n{\n  \"success\": true,\n  \"message\": \"Profile fetched successfully.\",\n  \"user\": {\n    \"id\": \"<id>\",\n    \"name\": \"Alice Johnson\",\n    \"email\": \"alice@example.com\",\n    \"createdAt\": \"<timestamp>\",\n    \"updatedAt\": \"<timestamp>\"\n  }\n}"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "authToken",
+      "value": ""
+    }
+  ]
+}
